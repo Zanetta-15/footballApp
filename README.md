@@ -1,70 +1,196 @@
-# Getting Started with Create React App
+# Football League App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack football league management application with React frontend and Express.js backend.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Team Management**: Add, edit, delete teams with logo uploads
+- **Player Management**: Manage player rosters with photos
+- **Fixture Management**: Schedule and track matches
+- **News Management**: Create and publish league news
+- **Admin Panel**: Secure admin interface for data management
+- **Image Upload**: Support for team logos, player photos, and news images
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Frontend
+- React 19.1.1
+- Bootstrap 5.3.7
+- FontAwesome icons
+- Context API for state management
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Backend
+- Node.js
+- Express.js
+- Multer for file uploads
+- CORS enabled
 
-### `npm test`
+## Quick Start
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Prerequisites
+- Node.js (v14 or higher)
+- npm or yarn
 
-### `npm run build`
+### Backend Setup
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Navigate to backend directory:**
+   ```bash
+   cd backend
+   ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. **Start the server:**
+   ```bash
+   npm start
+   ```
+   
+   Or for development with auto-restart:
+   ```bash
+   npm run dev
+   ```
 
-### `npm run eject`
+4. **Verify the server is running:**
+   - Server will start on `http://localhost:5000`
+   - API will be available at `http://localhost:5000/api`
+   - Health check: `http://localhost:5000/api/health`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Frontend Setup
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. **Navigate to frontend directory:**
+   ```bash
+   cd frontend
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+3. **Start the development server:**
+   ```bash
+   npm start
+   ```
 
-## Learn More
+4. **Open your browser:**
+   - Frontend will be available at `http://localhost:3000`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## API Endpoints
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Teams
+- `GET /api/teams` - Get all teams
+- `POST /api/teams` - Create new team
+- `PUT /api/teams/:id` - Update team
+- `DELETE /api/teams/:id` - Delete team
 
-### Code Splitting
+### Players
+- `GET /api/players` - Get all players
+- `POST /api/players` - Create new player
+- `PUT /api/players/:id` - Update player
+- `DELETE /api/players/:id` - Delete player
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Fixtures
+- `GET /api/fixtures` - Get all fixtures
+- `POST /api/fixtures` - Create new fixture
+- `PUT /api/fixtures/:id` - Update fixture
+- `DELETE /api/fixtures/:id` - Delete fixture
 
-### Analyzing the Bundle Size
+### News
+- `GET /api/news` - Get all news
+- `POST /api/news` - Create new news article
+- `PUT /api/news/:id` - Update news article
+- `DELETE /api/news/:id` - Delete news article
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Admin Access
 
-### Making a Progressive Web App
+- **Username**: `acitysportsadmin`
+- **Password**: `@c1tysports`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## File Upload
 
-### Advanced Configuration
+- **Supported formats**: JPG, PNG, GIF
+- **Maximum file size**: 5MB
+- **Upload directory**: `backend/uploads/`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Project Structure
 
-### Deployment
+```
+football-league-app/
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── TeamForm/
+│   │   │   ├── PlayerForm/
+│   │   │   ├── FixtureForm/
+│   │   │   └── NewsForm/
+│   │   ├── pages/
+│   │   │   ├── Admin/
+│   │   │   └── ...
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   └── utils/
+│   └── package.json
+├── backend/
+│   ├── server.js
+│   ├── package.json
+│   └── uploads/
+└── README.md
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Development
 
-### `npm run build` fails to minify
+### Running Both Servers
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. **Terminal 1 - Backend:**
+   ```bash
+   cd backend
+   npm run dev
+   ```
+
+2. **Terminal 2 - Frontend:**
+   ```bash
+   cd frontend
+   npm start
+   ```
+
+### Making Changes
+
+- Frontend changes will auto-reload at `http://localhost:3000`
+- Backend changes will auto-restart with nodemon
+- API changes require backend restart
+
+## Troubleshooting
+
+### Common Issues
+
+1. **Port already in use:**
+   - Change port in `backend/server.js` (line 8)
+   - Update API_BASE_URL in `frontend/src/services/api.js`
+
+2. **CORS errors:**
+   - Ensure backend is running on port 5000
+   - Check CORS configuration in `backend/server.js`
+
+3. **File upload issues:**
+   - Check `backend/uploads/` directory exists
+   - Verify file size and format restrictions
+
+4. **API connection errors:**
+   - Verify backend server is running
+   - Check network connectivity
+   - Review browser console for errors
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+MIT License - feel free to use this project for learning or commercial purposes.
